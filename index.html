@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="utf-8">
+
+<title>Eco Money App</title>
+
+<style>
+
+body{
+font-family:sans-serif;
+background:#eef2ff;
+padding:20px;
+}
+
+.box{
+background:white;
+padding:20px;
+border-radius:20px;
+}
+
+input,
+select,
+button{
+
+width:100%;
+padding:12px;
+margin-top:10px;
+
+}
+
+.result{
+
+margin-top:15px;
+
+background:#f4fff4;
+
+padding:15px;
+
+border-radius:10px;
+
+}
+
+h2{
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2 id="title">
+💰 Eco Money
+</h2>
+
+<select id="lang">
+
+<option value="mm">
+မြန်မာ
+</option>
+
+<option value="en">
+English
+</option>
+
+</select>
+
+<h3 id="currencyText">
+ငွေကြေးပြောင်း
+</h3>
+
+<input
+type="number"
+id="mmk"
+placeholder="MMK">
+
+<select id="rate">
+
+<option value="2100">
+USD
+</option>
+
+<option value="14">
+THB
+</option>
+
+<option value="18">
+CNY
+</option>
+
+<option value="2900">
+EUR
+</option>
+
+</select>
+
+<button onclick="convert()">
+တွက်
+</button>
+
+<div
+class="result"
+id="exchange">
+ရလဒ်
+</div>
+
+<hr>
+
+<h3 id="profitText">
+
+အမြတ် / အရှုံး
+
+</h3>
+
+<input
+id="buy"
+type="number"
+placeholder="ဝယ်ဈေး">
+
+<input
+id="sell"
+type="number"
+placeholder="ရောင်းဈေး">
+
+<button onclick="profit()">
+
+တွက်
+
+</button>
+
+<div
+class="result"
+id="profit">
+
+ရလဒ်
+
+</div>
+
+</div>
+
+<script>
+
+function convert(){
+
+let mmk=
+document
+.getElementById(
+"mmk"
+).value;
+
+let rate=
+document
+.getElementById(
+"rate"
+).value;
+
+let total=
+mmk/rate;
+
+document
+.getElementById(
+"exchange"
+)
+.innerHTML=
+
+"💵 "+
+total.toFixed(2);
+
+}
+
+function profit(){
+
+let buy=
+Number(
+document
+.getElementById(
+"buy"
+).value
+);
+
+let sell=
+Number(
+document
+.getElementById(
+"sell"
+).value
+);
+
+let result=
+sell-buy;
+
+if(result>=0){
+
+document
+.getElementById(
+"profit"
+)
+.innerHTML=
+
+"📈 အမြတ် "+
+result+
+" MMK";
+
+}
+
+else{
+
+document
+.getElementById(
+"profit"
+)
+.innerHTML=
+
+"📉 အရှုံး "+
+Math.abs(result)+
+" MMK";
+
+}
+
+}
+
+document
+.getElementById(
+"lang"
+)
+
+.onchange=function(){
+
+if(this.value==="en"){
+
+title.innerHTML=
+"Eco Money";
+
+currencyText.innerHTML=
+"Currency";
+
+profitText.innerHTML=
+"Profit / Loss";
+
+}
+
+else{
+
+title.innerHTML=
+"💰 Eco Money";
+
+currencyText.innerHTML=
+"ငွေကြေးပြောင်း";
+
+profitText.innerHTML=
+"အမြတ် / အရှုံး";
+
+}
+
+};
+
+</script>
+
+</body>
+
+</html>
